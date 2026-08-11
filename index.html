@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>拜託了冰箱 since 2014・主廚對戰紀錄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF2EF;
+    --card:#FFFFFF;
+    --ink:#182420;
+    --ink-soft:#5C6B64;
+    --line:#DBE3DD;
+    --mint:#5EE6C5;
+    --sage:#3A8A78;
+    --sage-deep:#1B4B3F;
+    --sage-pale:#E3F3EE;
+    --steel:#C9D3CD;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 8% 0%, rgba(27,75,63,0.06), transparent 40%),
+      radial-gradient(circle at 95% 10%, rgba(58,138,120,0.08), transparent 45%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 80px 0;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  .hero{
+    padding:56px 24px 40px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0));
+  }
+  .hero-inner{max-width:1080px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:0.12em;
+    color:var(--sage-deep);
+    background:var(--sage-pale);
+    border-radius:999px;
+    padding:6px 14px;
+    font-weight:700;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block;box-shadow:0 0 0 3px rgba(94,230,197,0.25);}
+  h1{
+    font-size:clamp(32px,5.2vw,54px);
+    line-height:1.08;
+    font-weight:900;
+    margin:20px 0 10px;
+    letter-spacing:-0.01em;
+  }
+  h1 .sub-en{
+    display:block;
+    font-family:'Space Mono',monospace;
+    font-size:14px;font-weight:400;
+    color:var(--ink-soft);
+    letter-spacing:0.06em;
+    margin-top:8px;
+  }
+  .hero-desc{max-width:660px;color:var(--ink-soft);font-size:15px;line-height:1.75;margin:14px 0 20px;}
+
+  .season-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+  .season-tab{
+    font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;
+    padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-soft);cursor:pointer;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .season-tab:hover{border-color:var(--sage);color:var(--sage-deep);}
+  .season-tab.active{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff;}
+
+  .stat-row{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  .stat-cell{background:var(--card);padding:18px 16px;}
+  .stat-num{font-family:'Space Mono',monospace;font-size:30px;font-weight:700;color:var(--sage-deep);line-height:1;}
+  .stat-label{font-size:12.5px;color:var(--ink-soft);margin-top:8px;}
+
+  section{padding:52px 24px 0;}
+  .sec-head{margin-bottom:24px;}
+  .sec-tag{font-family:'Space Mono',monospace;font-size:12px;color:var(--sage-deep);letter-spacing:0.1em;font-weight:700;}
+  h2{font-size:24px;font-weight:900;margin:6px 0 8px;}
+  .sec-note{font-size:13.5px;color:var(--ink-soft);line-height:1.7;max-width:700px;}
+
+  .board{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;}
+  .board-row{
+    display:grid;
+    grid-template-columns:32px 1fr 90px 76px 110px 60px;
+    align-items:center;gap:12px;
+    padding:12px 18px;
+    border-bottom:1px solid var(--line);
+  }
+  .board-row:last-child{border-bottom:none;}
+  .board-row.head{background:#F7F9F7;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);font-weight:700;letter-spacing:0.05em;}
+  .board-rank{font-family:'Space Mono',monospace;color:var(--ink-soft);font-size:13px;}
+  .board-winsout{font-family:'Space Mono',monospace;font-size:13px;color:var(--ink-soft);}
+  .board-winsout b{color:var(--sage-deep);}
+  .board-name{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:5px;min-width:0;}
+  .board-name .name-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .crown-badge{flex:0 0 auto;}
+  .board-record{font-family:'Space Mono',monospace;font-size:13px;color:var(--ink-soft);}
+  .board-record b{color:var(--sage);}
+  .board-bar-wrap{height:9px;background:#EEF1EE;border-radius:6px;overflow:hidden;}
+  .board-bar{height:100%;background:linear-gradient(90deg,var(--mint),var(--sage-deep));border-radius:6px;}
+  .board-rate{font-family:'Space Mono',monospace;font-weight:700;text-align:right;color:var(--sage-deep);font-size:13.5px;}
+
+  /* 表頭列文字統一大小／樣式，不受資料列（戰績／勝場出場／勝率）各自字級影響 */
+  .board-row.head > div{
+    font-size:11px;
+    font-weight:700;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+
+  .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--card);}
+  table.matrix{border-collapse:collapse;width:100%;min-width:600px;table-layout:fixed;}
+  table.matrix th, table.matrix td{text-align:center;font-size:13px;padding:0;border:1px solid var(--line);}
+  table.matrix th{background:#F7F9F7;font-weight:700;padding:10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  table.matrix th.corner{background:var(--card);border:none;width:64px;}
+  table.matrix th.row-head{text-align:left;padding-left:12px;background:#F7F9F7;}
+  td.cell{height:56px;cursor:pointer;position:relative;transition:transform .12s ease;}
+  td.cell:hover{transform:scale(1.06);z-index:3;box-shadow:0 4px 14px rgba(0,0,0,0.15);}
+  td.cell .n{font-family:'Space Mono',monospace;font-weight:700;font-size:16px;}
+  td.diag{background:repeating-linear-gradient(135deg, #F0F2F0, #F0F2F0 4px, #E6E9E6 4px, #E6E9E6 8px);}
+
+  .legend{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:var(--ink-soft);font-family:'Space Mono',monospace;}
+  .legend-swatch{width:100px;height:10px;border-radius:6px;background:linear-gradient(90deg, #EAFAF5 0%, #3A8A78 100%);}
+
+  #detail{
+    margin-top:16px;border:1px dashed var(--steel);border-radius:12px;
+    padding:16px 18px;font-size:14px;color:var(--ink-soft);background:#FBFCFB;min-height:24px;
+  }
+  #detail b{color:var(--ink);}
+  #detail .ep-tag{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:'Space Mono',monospace;
+    background:#F0F2F0;color:var(--ink);
+    border-radius:6px;padding:3px 10px;margin:3px 6px 3px 0;font-size:12.5px;
+    border:1px solid var(--line);
+  }
+  #detail .ep-tag .w{color:var(--sage-deep);font-weight:700;}
+  #detail .win-summary{margin-top:6px;}
+  #detail .win-summary .tag{
+    display:inline-block;font-family:'Space Mono',monospace;font-weight:700;
+    background:var(--sage-pale);color:var(--sage-deep);border-radius:999px;
+    padding:3px 12px;margin-right:8px;font-size:12.5px;
+  }
+
+  .search-bar{display:flex;gap:10px;margin-bottom:18px;}
+  .search-bar input{
+    flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 14px;
+    font-size:14px;font-family:'Noto Sans TC',sans-serif;background:#fff;outline:none;
+  }
+  .search-bar input:focus{border-color:var(--sage);}
+  .rank-list{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;}
+  .rank-row{
+    display:grid;grid-template-columns:32px 1fr 110px 90px 46px;
+    align-items:center;gap:12px;padding:11px 18px;
+    border-bottom:1px solid var(--line);cursor:pointer;
+  }
+  .rank-row:last-child{border-bottom:none;}
+  .rank-row:hover{background:#F7F9F7;}
+  .rank-idx{font-family:'Space Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .rank-name{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .rank-record{font-family:'Space Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .rank-bar-wrap{height:8px;background:#EEF1EE;border-radius:6px;overflow:hidden;}
+  .rank-bar{height:100%;background:linear-gradient(90deg,var(--mint),var(--sage-deep));border-radius:6px;}
+  .rank-count{font-family:'Space Mono',monospace;font-weight:700;text-align:right;color:var(--sage-deep);}
+  .rank-detail{grid-column:1/-1;padding-top:10px;font-size:12.5px;color:var(--ink-soft);display:none;}
+  .rank-detail.open{display:block;}
+  .rank-detail .ep-tag{
+    display:inline-block;font-family:'Space Mono',monospace;
+    background:#F7F9F7;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:3px 9px;margin:3px 5px 3px 0;font-size:12px;
+  }
+  .rank-detail .ep-tag .w{color:var(--sage-deep);font-weight:700;}
+
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .team-card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 20px;}
+  .team-ep{
+    display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;
+    font-size:12px;font-weight:700;color:var(--sage-deep);background:var(--mint);padding:4px 10px;border-radius:999px;
+  }
+  .team-type{font-size:12px;color:var(--ink-soft);margin-left:6px;}
+  .team-vs{margin-top:14px;font-size:15px;font-weight:700;line-height:1.7;}
+  .team-vs .side{color:var(--ink-soft);}
+  .team-vs .side.win{color:var(--sage-deep);}
+  .team-vs .side.win::after{content:" ★";}
+  .team-vs .vs-mark{color:var(--sage);font-family:'Space Mono',monospace;margin:0 6px;font-weight:400;}
+
+  /* ---------- HEAD TO HEAD (nemesis) ---------- */
+  .h2h-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;}
+  .h2h-card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 20px;}
+  .h2h-name{font-size:16px;font-weight:900;margin-bottom:14px;}
+  .h2h-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border-radius:12px;margin-bottom:8px;
+  }
+  .h2h-row:last-child{margin-bottom:0;}
+  .h2h-row.best{background:var(--sage-pale);}
+  .h2h-row.worst{background:#F3F5F3;}
+  .h2h-label{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.05em;color:var(--ink-soft);font-weight:700;}
+  .h2h-opp{font-size:14.5px;font-weight:700;margin-top:2px;}
+  .h2h-row.best .h2h-opp{color:var(--sage-deep);}
+  .h2h-rate{font-family:'Space Mono',monospace;font-weight:700;font-size:20px;text-align:right;line-height:1;}
+  .h2h-row.best .h2h-rate{color:var(--sage-deep);}
+  .h2h-row.worst .h2h-rate{color:var(--ink-soft);}
+  .h2h-record{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);text-align:right;margin-top:3px;}
+
+  .foot{
+    margin:60px 24px 0;padding-top:24px;border-top:1px solid var(--line);
+    max-width:1080px;margin-left:auto;margin-right:auto;
+    font-size:12.5px;color:var(--ink-soft);line-height:1.8;
+  }
+  .foot b{color:var(--ink);}
+
+  @media (max-width:900px){
+    .wrap{padding:0 18px;}
+    .hero{padding:44px 18px 32px;}
+    section{padding:44px 18px 0;}
+    h1{font-size:clamp(26px,6vw,40px);}
+  }
+
+  @media (max-width:640px){
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+
+    .board-row{grid-template-columns:16px 1fr 48px 50px 34px;gap:6px;padding:10px 12px;}
+    .board-row.head{grid-template-columns:16px 1fr 48px 50px 34px;}
+    .board-record{display:none;}
+    .board-name{font-size:13.5px;}
+    .board-rate{font-size:12.5px;}
+    .board-winsout{font-size:12px;}
+
+    .rank-row{grid-template-columns:16px 1fr 58px 34px;gap:6px;padding:10px 12px;}
+    .rank-record{display:none;}
+    .rank-name{font-size:13.5px;}
+    .rank-count{font-size:13px;}
+
+    h1{letter-spacing:-0.005em;}
+    .hero-desc{font-size:14px;}
+    .eyebrow{font-size:10.5px;padding:5px 11px;}
+    h2{font-size:20px;}
+    .sec-note{font-size:13px;}
+
+    table.matrix{min-width:480px;}
+    table.matrix th, table.matrix td{font-size:11.5px;}
+    table.matrix th.corner{width:52px;}
+    table.matrix th.row-head{padding-left:8px;}
+    td.cell{height:44px;}
+    td.cell .n{font-size:14px;}
+
+    .team-vs{font-size:14px;}
+    .search-bar input{font-size:13px;padding:10px 12px;}
+    #detail{font-size:13px;padding:14px 14px;}
+    .h2h-name{font-size:15px;}
+    .h2h-rate{font-size:18px;}
+    .season-tab{font-size:11.5px;padding:8px 14px;}
+  }
+
+  @media (max-width:420px){
+    .stat-num{font-size:24px;}
+    .stat-cell{padding:14px 12px;}
+    table.matrix{min-width:400px;}
+    table.matrix th{padding:7px 3px;font-size:10.5px;}
+    table.matrix th.corner{width:44px;}
+    td.cell{height:40px;}
+    td.cell .n{font-size:13px;}
+    .board-row{grid-template-columns:14px 1fr 42px 38px;}
+    .board-row.head{grid-template-columns:14px 1fr 42px 38px;}
+    .board-bar-wrap{display:none;}
+    .board-bar-head{display:none;}
+    .rank-row{grid-template-columns:14px 1fr 46px 30px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="dot"></span>DATA FROM ZH.WIKIPEDIA.ORG · 含勝負判定</span>
+    <h1>拜託了冰箱　對戰紀錄
+      <span class="sub-en">CHEF &amp; MY FRIDGE SINCE 2014 — WIN/LOSS LEDGER</span>
+    </h1>
+    <p class="hero-desc">
+      統計第二季所有已公開結果的對戰，個人賽與團體戰分開計算。可切換下方分頁，只看特定賽季的統計數據。
+    </p>
+    <div class="season-tabs" id="seasonTabs">
+      <button class="season-tab" data-season="all">跨年度統計</button>
+      <button class="season-tab" data-season="2024-2025">2024–2025 賽季</button>
+      <button class="season-tab" data-season="2026">2026 賽季</button>
+    </div>
+    <div class="stat-row" id="statRow"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-tag">01 · WIN RATE BOARD</div>
+      <h2>個人賽總戰績排行榜</h2>
+      <p class="sec-note">前 8 位常駐主廚依年齡排序，其餘客座 / 特別主廚依出賽場次排序。團體賽亦列入個人勝場數，並標誌出勝場數前三多者。</p>
+    </div>
+    <div class="board" id="boardList"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-tag">02 · CORE MATRIX</div>
+      <h2>常駐主廚 對戰矩陣</h2>
+      <p class="sec-note">顏色越深＝交手次數越多，點擊格子可展開完整對戰結果（含每場勝負）。</p>
+    </div>
+    <div class="matrix-scroll">
+      <table class="matrix" id="matrixTable"></table>
+    </div>
+    <div class="legend"><span>0 次</span><span class="legend-swatch"></span><span id="matrixMaxLabel">最高</span></div>
+    <div id="detail">👆 點擊上方矩陣中的任一格子，查看該組合的詳細對戰結果與勝負。</div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-tag">03 · HEAD-TO-HEAD</div>
+      <h2>剋星與苦手對戰</h2>
+      <p class="sec-note">僅比較 8 位常駐主廚彼此之間的對戰。每人列出「勝率最高」與「勝率最低」的對手；部分組合對戰場次較少（如僅 1–2 場），數字僅供參考，戰績仍可能隨後續集數改變。</p>
+    </div>
+    <div class="h2h-grid" id="h2hGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-tag">04 · FULL RANKING</div>
+      <h2>全部個人賽組合排行榜</h2>
+      <p class="sec-note">共 <b id="pairCountLabel"></b> 種不同的一對一對戰組合（含所有客座 / 特別主廚）。可搜尋姓名、點列展開查看每場勝負。</p>
+    </div>
+    <div class="search-bar"><input type="text" id="searchInput" placeholder="搜尋主廚姓名，例如：崔鉉碩、金熙泰…"></div>
+    <div class="rank-list" id="rankList"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-tag">05 · TEAM BATTLES</div>
+      <h2>團體戰紀錄（另計）</h2>
+      <p class="sec-note">2 對 2、1 對 3 接力等團體形式對戰，共 <b id="teamCountLabel"></b> 場。獲勝隊伍已標示 ★。</p>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </section>
+
+</div>
+
+<div class="foot">
+  <b>資料來源：</b>維基百科條目「拜託了冰箱 since 2014」
+</div>
+
+<script>
+const CORE = ["崔鉉碩","鄭鎬泳","金熙泰","金風","孫鍾元","尹男老","朴恩影","權聖晙"];
+const SEASON_BOUNDARY = 53; // 第1–53集＝2024–2025賽季，第54集起＝2026賽季
+
+const SINGLES_ALL = [{"ep": 1, "a": "李連福", "a_win": true, "b": "李英美", "b_win": false, "decided": true}, {"ep": 1, "a": "崔鉉碩", "a_win": true, "b": "愛德華·李", "b_win": false, "decided": true}, {"ep": 2, "a": "鄭鎬泳", "a_win": true, "b": "崔康祿", "b_win": false, "decided": true}, {"ep": 2, "a": "金風", "a_win": false, "b": "朴恩影", "b_win": true, "decided": true}, {"ep": 3, "a": "金風", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 3, "a": "李連福", "a_win": false, "b": "朴恩影", "b_win": true, "decided": true}, {"ep": 4, "a": "鄭鎬泳", "a_win": true, "b": "崔康祿", "b_win": false, "decided": true}, {"ep": 4, "a": "金熙泰", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 5, "a": "崔鉉碩", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 5, "a": "金熙泰", "a_win": false, "b": "孫鍾元", "b_win": true, "decided": true}, {"ep": 6, "a": "李連福", "a_win": true, "b": "崔康祿", "b_win": false, "decided": true}, {"ep": 6, "a": "金風", "a_win": false, "b": "鄭智善", "b_win": true, "decided": true}, {"ep": 7, "a": "朴恩影", "a_win": true, "b": "鄭鎬泳", "b_win": false, "decided": true}, {"ep": 7, "a": "愛德華·李", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 8, "a": "孫鍾元", "a_win": false, "b": "李連福", "b_win": true, "decided": true}, {"ep": 8, "a": "崔康祿", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 9, "a": "金風", "a_win": false, "b": "金熙泰", "b_win": true, "decided": true}, {"ep": 9, "a": "崔康祿", "a_win": false, "b": "尹男老", "b_win": true, "decided": true}, {"ep": 10, "a": "崔鉉碩", "a_win": true, "b": "孫鍾元", "b_win": false, "decided": true}, {"ep": 10, "a": "李連福", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 11, "a": "尹男老", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 11, "a": "孫鍾元", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 12, "a": "金熙泰", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 12, "a": "崔康祿", "a_win": false, "b": "金素熙", "b_win": true, "decided": true}, {"ep": 13, "a": "崔康祿", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 13, "a": "孫鍾元", "a_win": true, "b": "尹男老", "b_win": false, "decided": true}, {"ep": 14, "a": "金熙泰", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 14, "a": "權聖晙", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 15, "a": "尹男老", "a_win": true, "b": "鄭鎬泳", "b_win": false, "decided": true}, {"ep": 15, "a": "金風", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 16, "a": "崔康祿", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 16, "a": "孫鍾元", "a_win": true, "b": "金熙泰", "b_win": false, "decided": true}, {"ep": 17, "a": "朴恩影", "a_win": false, "b": "鄭智善", "b_win": true, "decided": true}, {"ep": 17, "a": "裴景俊", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 18, "a": "尹男老", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 18, "a": "Fabrizio Ferrari", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 19, "a": "Fabrizio Ferrari", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 19, "a": "朴恩影", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 20, "a": "尹男老", "a_win": false, "b": "Joseph Lidgerwood", "b_win": true, "decided": true}, {"ep": 20, "a": "裴景俊", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 21, "a": "張根碩", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 21, "a": "Han Li Guang", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 22, "a": "Antimo Maria Merone", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 22, "a": "高田裕介", "a_win": true, "b": "孫鍾元", "b_win": false, "decided": true}, {"ep": 23, "a": "尹男老", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 23, "a": "Fabrizio Ferrari", "a_win": false, "b": "金素熙", "b_win": true, "decided": true}, {"ep": 24, "a": "林泰訓", "a_win": false, "b": "鄭智善", "b_win": true, "decided": true}, {"ep": 24, "a": "金風", "a_win": true, "b": "鄭鎬泳", "b_win": false, "decided": true}, {"ep": 25, "a": "金風", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 25, "a": "鄭智善", "a_win": true, "b": "尹男老", "b_win": false, "decided": true}, {"ep": 26, "a": "Fabrizio Ferrari", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 26, "a": "林泰訓", "a_win": false, "b": "呂敬來", "b_win": true, "decided": true}, {"ep": 27, "a": "裴景俊", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 27, "a": "鄭鎬泳", "a_win": true, "b": "Fabrizio Ferrari", "b_win": false, "decided": true}, {"ep": 28, "a": "尹男老", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 28, "a": "朴恩影", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 29, "a": "尹男老", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 29, "a": "孫鍾元", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 30, "a": "崔鉉碩", "a_win": false, "b": "鄭智善", "b_win": true, "decided": true}, {"ep": 30, "a": "鄭鎬泳", "a_win": true, "b": "金熙泰", "b_win": false, "decided": true}, {"ep": 31, "a": "孫鍾元", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 31, "a": "愛德華·李", "a_win": true, "b": "尹男老", "b_win": false, "decided": true}, {"ep": 32, "a": "金熙泰", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 32, "a": "朴恩影", "a_win": false, "b": "林泰訓", "b_win": true, "decided": true}, {"ep": 33, "a": "孫鍾元", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 33, "a": "鄭鎬泳", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 34, "a": "尹男老", "a_win": true, "b": "朴恩影", "b_win": false, "decided": true}, {"ep": 34, "a": "金熙泰", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 35, "a": "崔鉉碩", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 35, "a": "孫鍾元", "a_win": false, "b": "鄭智善", "b_win": true, "decided": true}, {"ep": 36, "a": "尹男老", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 36, "a": "權聖晙", "a_win": true, "b": "金熙泰", "b_win": false, "decided": true}, {"ep": 37, "a": "孫鍾元", "a_win": false, "b": "朴恩影", "b_win": true, "decided": true}, {"ep": 37, "a": "金熙泰", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 38, "a": "尹男老", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 38, "a": "權聖晙", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 39, "a": "金熙泰", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 40, "a": "權聖晙", "a_win": false, "b": "尹男老", "b_win": true, "decided": true}, {"ep": 40, "a": "孫鍾元", "a_win": true, "b": "鄭鎬泳", "b_win": false, "decided": true}, {"ep": 41, "a": "鄭鎬泳", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 41, "a": "孫鍾元", "a_win": true, "b": "朴恩影", "b_win": false, "decided": true}, {"ep": 42, "a": "孫鍾元", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 42, "a": "鄭智善", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 43, "a": "權聖晙", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 43, "a": "尹男老", "a_win": false, "b": "林泰訓", "b_win": true, "decided": true}, {"ep": 44, "a": "鄭鎬泳", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 44, "a": "呂敬來", "a_win": false, "b": "朴恩影", "b_win": true, "decided": true}, {"ep": 45, "a": "Fabrizio Ferrari", "a_win": false, "b": "金熙泰", "b_win": true, "decided": true}, {"ep": 46, "a": "尹男老", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 46, "a": "金熙泰", "a_win": false, "b": "Antimo Maria Merone", "b_win": true, "decided": true}, {"ep": 47, "a": "孫鍾元", "a_win": true, "b": "鄭鎬泳", "b_win": false, "decided": true}, {"ep": 47, "a": "朴恩影", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 48, "a": "孫鍾元", "a_win": false, "b": "金熙泰", "b_win": true, "decided": true}, {"ep": 48, "a": "權聖晙", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 49, "a": "朴恩影", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 49, "a": "尹男老", "a_win": true, "b": "鄭鎬泳", "b_win": false, "decided": true}, {"ep": 50, "a": "尹男老", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 50, "a": "朴恩影", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 51, "a": "金熙泰", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 51, "a": "孫鍾元", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 52, "a": "孫鍾元", "a_win": false, "b": "朴恩影", "b_win": true, "decided": true}, {"ep": 52, "a": "朴恩影", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 53, "a": "朴恩影", "a_win": true, "b": "鄭鎬泳", "b_win": false, "decided": true}, {"ep": 53, "a": "朴恩影", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 54, "a": "孫鍾元", "a_win": true, "b": "金熙泰", "b_win": false, "decided": true}, {"ep": 54, "a": "鄭鎬泳", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 55, "a": "權聖晙", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 55, "a": "朴恩影", "a_win": true, "b": "尹男老", "b_win": false, "decided": true}, {"ep": 56, "a": "鄭鎬泳", "a_win": false, "b": "金熙泰", "b_win": true, "decided": true}, {"ep": 56, "a": "崔鉉碩", "a_win": false, "b": "朴恩影", "b_win": true, "decided": true}, {"ep": 57, "a": "尹男老", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 57, "a": "權聖晙", "a_win": false, "b": "孫鍾元", "b_win": true, "decided": true}, {"ep": 58, "a": "尹男老", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 58, "a": "鄭鎬泳", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 59, "a": "朴恩影", "a_win": false, "b": "金熙泰", "b_win": true, "decided": true}, {"ep": 59, "a": "孫鍾元", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 60, "a": "朴恩影", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 60, "a": "孫鍾元", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 61, "a": "金熙泰", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 61, "a": "金詩賢", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 62, "a": "朴恩影", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 62, "a": "孫鍾元", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 63, "a": "朴恩影", "a_win": false, "b": "尹男老", "b_win": true, "decided": true}, {"ep": 63, "a": "權聖晙", "a_win": false, "b": "金熙泰", "b_win": true, "decided": true}, {"ep": 64, "a": "鄭鎬泳", "a_win": false, "b": "崔康祿", "b_win": true, "decided": true}, {"ep": 64, "a": "孫鍾元", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 65, "a": "孫鍾元", "a_win": true, "b": "金熙泰", "b_win": false, "decided": true}, {"ep": 65, "a": "朴恩影", "a_win": true, "b": "愛德華·李", "b_win": false, "decided": true}, {"ep": 66, "a": "崔鉉碩", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 66, "a": "尹男老", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 68, "a": "權聖晙", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 68, "a": "尹男老", "a_win": false, "b": "金熙泰", "b_win": true, "decided": true}, {"ep": 69, "a": "孫鍾元", "a_win": true, "b": "朴恩影", "b_win": false, "decided": true}, {"ep": 69, "a": "鄭鎬泳", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 70, "a": "孫鍾元", "a_win": true, "b": "尹男老", "b_win": false, "decided": true}, {"ep": 70, "a": "金熙泰", "a_win": true, "b": "崔鉉碩", "b_win": false, "decided": true}, {"ep": 71, "a": "鄭鎬泳", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 71, "a": "金風", "a_win": false, "b": "朴恩影", "b_win": true, "decided": true}, {"ep": 72, "a": "尹男老", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 72, "a": "權聖晙", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 73, "a": "金熙泰", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 73, "a": "孫鍾元", "a_win": true, "b": "朴恩影", "b_win": false, "decided": true}, {"ep": 74, "a": "孫鍾元", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 74, "a": "李文貞", "a_win": true, "b": "朴恩影", "b_win": false, "decided": true}, {"ep": 75, "a": "金熙泰", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 75, "a": "崔鉉碩", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 76, "a": "李文貞", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 76, "a": "尹男老", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 77, "a": "孫鍾元", "a_win": false, "b": "鄭鎬泳", "b_win": true, "decided": true}, {"ep": 77, "a": "金熙泰", "a_win": false, "b": "崔鉉碩", "b_win": true, "decided": true}, {"ep": 78, "a": "鄭鎬泳", "a_win": false, "b": "金熙泰", "b_win": true, "decided": true}, {"ep": 78, "a": "李文貞", "a_win": true, "b": "權聖晙", "b_win": false, "decided": true}, {"ep": 79, "a": "朴恩影", "a_win": false, "b": "金風", "b_win": true, "decided": true}, {"ep": 80, "a": "鄭鎬泳", "a_win": false, "b": "尹男老", "b_win": true, "decided": true}, {"ep": 81, "a": "孫鍾元", "a_win": true, "b": "金熙泰", "b_win": false, "decided": true}, {"ep": 81, "a": "柳龍玉", "a_win": true, "b": "金風", "b_win": false, "decided": true}, {"ep": 82, "a": "崔鉉碩", "a_win": false, "b": "權聖晙", "b_win": true, "decided": true}, {"ep": 82, "a": "朴恩影", "a_win": true, "b": "尹男老", "b_win": false, "decided": true}, {"ep": 83, "a": "孫鍾元", "a_win": false, "b": "柳龍玉", "b_win": true, "decided": true}];
+const TEAMS_ALL = [{"ep": 39, "a": "朴恩影&鄭智善", "a_win": true, "b": "林泰訓&金風", "b_win": false, "decided": true}, {"ep": 45, "a": "尹男老&權聖晙", "a_win": true, "b": "金風&孫鍾元", "b_win": false, "decided": true}, {"ep": 67, "a": "崔鉉碩&金風", "a_win": true, "b": "鄭鎬泳&金熙泰", "b_win": false, "decided": true}, {"ep": 67, "a": "孫鍾元", "a_win": true, "b": "尹男老&朴恩影&權聖晙", "b_win": false, "decided": true}, {"ep": 79, "a": "孫鍾元&禹道熙", "a_win": false, "b": "崔鉉碩&金善燁", "b_win": true, "decided": true}, {"ep": 80, "a": "李文貞&朴恩影", "a_win": false, "b": "崔鉉碩&權聖晙", "b_win": true, "decided": true}, {"ep": 83, "a": "鄭鎬泳&金熙泰", "a_win": false, "b": "李文貞&金風", "b_win": true, "decided": true}];
+
+/* ---------- 依賽季篩選原始資料 ---------- */
+function filterBySeason(season){
+  if(season === '2024-2025'){
+    return {
+      singles: SINGLES_ALL.filter(s=>s.ep<=SEASON_BOUNDARY),
+      teams: TEAMS_ALL.filter(t=>t.ep<=SEASON_BOUNDARY),
+    };
+  }
+  if(season === '2026'){
+    return {
+      singles: SINGLES_ALL.filter(s=>s.ep>SEASON_BOUNDARY),
+      teams: TEAMS_ALL.filter(t=>t.ep>SEASON_BOUNDARY),
+    };
+  }
+  return {singles: SINGLES_ALL, teams: TEAMS_ALL};
+}
+
+/* ---------- 從個人賽原始資料計算配對次數／勝負，並將團體賽勝負一併計入個人戰績 ---------- */
+function computeStats(singles, teams){
+  const decided = singles.filter(s=>s.decided);
+  const pairMap = new Map();
+  const chefMap = new Map();
+
+  function getPair(a,b){
+    const key = [a,b].sort().join('|');
+    if(!pairMap.has(key)) pairMap.set(key, {count:0, wins:{}, matches:[]});
+    return pairMap.get(key);
+  }
+  function getChef(name){
+    if(!chefMap.has(name)) chefMap.set(name, {win:0, lose:0});
+    return chefMap.get(name);
+  }
+
+  decided.forEach(s=>{
+    const st = getPair(s.a, s.b);
+    st.count++;
+    const winner = s.a_win ? s.a : s.b;
+    const loser = s.a_win ? s.b : s.a;
+    st.wins[winner] = (st.wins[winner]||0)+1;
+    st.matches.push({ep:s.ep, winner});
+    getChef(winner).win++;
+    getChef(loser).lose++;
+  });
+
+  // 團體賽：不影響一對一配對統計（pairMap），但獲勝／落敗隊伍的每位成員
+  // 都各自計入一場個人勝場／敗場
+  (teams||[]).filter(t=>t.decided).forEach(t=>{
+    const winners = (t.a_win ? t.a : t.b).split('&');
+    const losers = (t.a_win ? t.b : t.a).split('&');
+    winners.forEach(name=> getChef(name).win++);
+    losers.forEach(name=> getChef(name).lose++);
+  });
+
+  const pairs = [];
+  pairMap.forEach((st,key)=>{
+    const [a,b] = key.split('|');
+    pairs.push({
+      pair:`${a} vs ${b}`, count:st.count, wins:st.wins,
+      matches: st.matches.sort((x,y)=>x.ep-y.ep),
+    });
+  });
+  pairs.sort((a,b)=>b.count-a.count);
+
+  const chefs = [];
+  chefMap.forEach((rec,name)=>{
+    const total = rec.win+rec.lose;
+    chefs.push({
+      name, win:rec.win, lose:rec.lose, total,
+      rate: total ? Math.round(rec.win/total*1000)/10 : 0,
+    });
+  });
+  chefs.sort((a,b)=>b.total-a.total);
+
+  return {pairs, chefs};
+}
+
+/* ---------- 剋星／苦手（僅常駐 8 位主廚互相比較） ---------- */
+function computeH2H(pairs, core){
+  const pc = {};
+  pairs.forEach(p=> pc[p.pair]=p);
+  function getPair(a,b){ return pc[`${a} vs ${b}`] || pc[`${b} vs ${a}`]; }
+
+  const h2h = [];
+  core.forEach(chef=>{
+    const oppStats = [];
+    core.forEach(opp=>{
+      if(opp===chef) return;
+      const p = getPair(chef,opp);
+      if(!p) return;
+      const wins = p.wins[chef]||0;
+      const total = p.count;
+      oppStats.push({opp, wins, total, rate: Math.round(wins/total*1000)/10});
+    });
+    if(!oppStats.length) return;
+    const best = [...oppStats].sort((a,b)=> b.rate-a.rate || b.total-a.total)[0];
+    const worst = [...oppStats].sort((a,b)=> a.rate-b.rate || b.total-a.total)[0];
+    h2h.push({chef, best, worst});
+  });
+  return h2h;
+}
+
+/* ---------- 常駐主廚對戰矩陣（次數） ---------- */
+function computeMatrix(pairs, core){
+  const pc = {};
+  pairs.forEach(p=> pc[p.pair]=p);
+  const matrix = {};
+  core.forEach(a=>{
+    core.forEach(b=>{
+      if(a===b) return;
+      const p = pc[`${a} vs ${b}`] || pc[`${b} vs ${a}`];
+      matrix[`${a}|${b}`] = p ? p.count : 0;
+    });
+  });
+  return matrix;
+}
+
+/* ================== 渲染 ================== */
+let currentPairs = [];
+let currentSearch = '';
+
+function renderStats(singles, pairs, teams){
+  const eps = singles.map(s=>s.ep);
+  const rangeLabel = eps.length ? `第${Math.min(...eps)}–${Math.max(...eps)}集` : '—';
+  const decided = singles.filter(s=>s.decided).length;
+  const statData = [
+    {n: rangeLabel, l:"涵蓋集數", small:true},
+    {n: decided, l:"個人賽（1v1）場次"},
+    {n: pairs.length, l:"不同對戰組合數"},
+    {n: teams.length, l:"團體戰場次（另計）"},
+  ];
+  document.getElementById('statRow').innerHTML = statData.map(s=>
+    `<div class="stat-cell"><div class="stat-num" style="${s.small?'font-size:22px':''}">${s.n}</div><div class="stat-label">${s.l}</div></div>`
+  ).join('');
+  document.getElementById('teamCountLabel').textContent = teams.length;
+}
+
+function crownSVG(rank){
+  const fills = {1:'#1B4B3F', 2:'#3A8A78', 3:'#8FC7B9'};
+  const fill = fills[rank] || '#3A8A78';
+  const textColor = rank===3 ? '#1B4B3F' : '#ffffff';
+  return `<svg class="crown-badge" width="20" height="17" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3 17L2 8L7 11.5L12 4L17 11.5L22 8L21 17H3Z" fill="${fill}"/>
+    <circle cx="2" cy="8" r="1.7" fill="${fill}"/>
+    <circle cx="12" cy="4" r="1.7" fill="${fill}"/>
+    <circle cx="22" cy="8" r="1.7" fill="${fill}"/>
+    <text x="12" y="15.3" font-family="'Space Mono',monospace" font-size="8.5" font-weight="700" fill="${textColor}" text-anchor="middle">${rank}</text>
+  </svg>`;
+}
+
+function renderBoard(chefs){
+  const chefByName = {};
+  chefs.forEach(c=> chefByName[c.name]=c);
+  const top = CORE.filter(n=>chefByName[n]).map(n=>chefByName[n]);
+  const rest = chefs.filter(c=>!CORE.includes(c.name));
+  const ordered = top.concat(rest);
+
+  // 皇冠依「勝場數」排名決定：勝場數相同者並列同一名次，一起獲得該名次的皇冠
+  const winCounts = [...new Set(chefs.map(c=>c.win))].sort((a,b)=>b-a);
+  const top3Counts = winCounts.slice(0,3);
+  const crownRank = {};
+  chefs.forEach(c=>{
+    const idx = top3Counts.indexOf(c.win);
+    if(idx !== -1) crownRank[c.name] = idx+1;
+  });
+
+  let bHtml = `<div class="board-row head">
+    <div></div><div>主廚</div>
+    <div class="board-record">戰績</div>
+    <div class="board-winsout">勝場/出場</div>
+    <div class="board-bar-head"></div>
+    <div>勝率</div>
+  </div>`;
+  ordered.forEach((c,i)=>{
+    const rank = crownRank[c.name];
+    const crown = rank ? crownSVG(rank) : '';
+    bHtml += `<div class="board-row">
+      <div class="board-rank">${i+1}</div>
+      <div class="board-name"><span class="name-text">${c.name}</span>${crown}</div>
+      <div class="board-record">${c.win}勝<b>${c.lose}</b>敗 / ${c.total}戰</div>
+      <div class="board-winsout"><b>${c.win}</b>/${c.total}</div>
+      <div class="board-bar-wrap"><div class="board-bar" style="width:${Math.max(6,c.rate)}%"></div></div>
+      <div class="board-rate">${c.rate}%</div>
+    </div>`;
+  });
+  document.getElementById('boardList').innerHTML = bHtml || `<div style="padding:24px;color:#5C6B64;font-size:14px;">此賽季尚無已判定勝負的對戰。</div>`;
+}
+
+function findPair(a,b){
+  return currentPairs.find(p => p.pair === `${a} vs ${b}` || p.pair === `${b} vs ${a}`);
+}
+
+function renderMatrix(matrix){
+  const vals = Object.values(matrix);
+  const maxVal = Math.max(1, ...vals);
+  document.getElementById('matrixMaxLabel').textContent = `${maxVal} 次（最高）`;
+
+  function colorFor(v){
+    if(v===0) return '#F5F7F5';
+    const t = v/maxVal;
+    const c1 = [234,250,245], c2=[58,138,120];
+    const r = Math.round(c1[0] + (c2[0]-c1[0])*t);
+    const g = Math.round(c1[1] + (c2[1]-c1[1])*t);
+    const b = Math.round(c1[2] + (c2[2]-c1[2])*t);
+    return `rgb(${r},${g},${b})`;
+  }
+  function textColorFor(v){ return v/maxVal > 0.62 ? '#fff' : '#182420'; }
+
+  let mHtml = '<tr><th class="corner"></th>';
+  CORE.forEach(c=> mHtml += `<th>${c}</th>`);
+  mHtml += '</tr>';
+  CORE.forEach(row=>{
+    mHtml += `<tr><th class="row-head">${row}</th>`;
+    CORE.forEach(col=>{
+      if(row===col){
+        mHtml += `<td class="diag"></td>`;
+      } else {
+        const v = matrix[row+"|"+col] || 0;
+        mHtml += `<td class="cell" style="background:${colorFor(v)}" data-a="${row}" data-b="${col}"><span class="n" style="color:${textColorFor(v)}">${v}</span></td>`;
+      }
+    });
+    mHtml += '</tr>';
+  });
+  document.getElementById('matrixTable').innerHTML = mHtml;
+
+  document.querySelectorAll('td.cell').forEach(td=>{
+    td.addEventListener('click', ()=>{
+      const a = td.dataset.a, b = td.dataset.b;
+      const p = findPair(a,b);
+      const detail = document.getElementById('detail');
+      if(!p){ detail.innerHTML = `<b>${a}</b> 與 <b>${b}</b> 在這個區間尚未交手過。`; return; }
+      const wa = p.wins[a]||0, wb = p.wins[b]||0;
+      detail.innerHTML = `<b>${a}</b> vs <b>${b}</b> — 共交手 <b>${p.count}</b> 次
+        <div class="win-summary"><span class="tag">${a} ${wa}勝</span><span class="tag">${b} ${wb}勝</span></div><br>` +
+        p.matches.map(m=>`<span class="ep-tag">第${m.ep}集 <span class="w">${m.winner}勝</span></span>`).join('');
+    });
+  });
+  document.getElementById('detail').innerHTML = '👆 點擊上方矩陣中的任一格子，查看該組合的詳細對戰結果與勝負。';
+}
+
+function renderH2H(h2h){
+  const h2hGrid = document.getElementById('h2hGrid');
+  h2hGrid.innerHTML = h2h.map(h => `
+    <div class="h2h-card">
+      <div class="h2h-name">${h.chef}</div>
+      <div class="h2h-row best">
+        <div>
+          <div class="h2h-label">勝率最高 ・ 剋星</div>
+          <div class="h2h-opp">vs ${h.best.opp}</div>
+        </div>
+        <div>
+          <div class="h2h-rate">${h.best.rate}%</div>
+          <div class="h2h-record">${h.best.wins}勝${h.best.total-h.best.wins}敗・${h.best.total}戰</div>
+        </div>
+      </div>
+      <div class="h2h-row worst">
+        <div>
+          <div class="h2h-label">勝率最低 ・ 苦手</div>
+          <div class="h2h-opp">vs ${h.worst.opp}</div>
+        </div>
+        <div>
+          <div class="h2h-rate">${h.worst.rate}%</div>
+          <div class="h2h-record">${h.worst.wins}勝${h.worst.total-h.worst.wins}敗・${h.worst.total}戰</div>
+        </div>
+      </div>
+    </div>
+  `).join('') || `<div style="padding:8px;color:#5C6B64;font-size:14px;">此賽季常駐主廚彼此交手的資料不足。</div>`;
+}
+
+function renderRankList(filter){
+  currentSearch = filter||'';
+  const list = document.getElementById('rankList');
+  const f = currentSearch.trim().toLowerCase();
+  const filtered = currentPairs.filter(p => p.pair.toLowerCase().includes(f));
+  const maxC = currentPairs.length ? currentPairs[0].count : 1;
+  list.innerHTML = filtered.map((p,i)=>{
+    const pct = Math.max(6, Math.round(p.count/maxC*100));
+    const names = p.pair.split(' vs ');
+    const recordStr = names.map(n=>`${n} ${p.wins[n]||0}勝`).join(' · ');
+    return `
+      <div class="rank-row" data-idx="${i}">
+        <div class="rank-idx">${i+1}</div>
+        <div class="rank-name">${p.pair}</div>
+        <div class="rank-record">${recordStr}</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%"></div></div>
+        <div class="rank-count">${p.count}</div>
+        <div class="rank-detail" id="rd-${i}">
+          ${p.matches.map(m=>`<span class="ep-tag">第${m.ep}集 <span class="w">${m.winner}勝</span></span>`).join('')}
+        </div>
+      </div>`;
+  }).join('') || `<div style="padding:24px;color:#5C6B64;font-size:14px;">找不到符合的主廚姓名。</div>`;
+
+  list.querySelectorAll('.rank-row').forEach(row=>{
+    row.addEventListener('click', ()=>{
+      const d = row.querySelector('.rank-detail');
+      d.classList.toggle('open');
+    });
+  });
+  document.getElementById('pairCountLabel').textContent = currentPairs.length;
+}
+
+function renderTeams(teams){
+  document.getElementById('teamGrid').innerHTML = teams.map(t=>{
+    const aWin = t.a_win, bWin = t.b_win;
+    return `
+    <div class="team-card">
+      <span class="team-ep">第${t.ep}集</span><span class="team-type">團體戰</span>
+      <div class="team-vs">
+        <span class="side ${aWin?'win':''}">${t.a.split('&').join(' &amp; ')}</span>
+        <span class="vs-mark">VS</span>
+        <span class="side ${bWin?'win':''}">${t.b.split('&').join(' &amp; ')}</span>
+      </div>
+    </div>`;
+  }).join('') || `<div style="padding:8px;color:#5C6B64;font-size:14px;">此賽季沒有團體戰。</div>`;
+}
+
+/* ---------- 主入口：切換賽季時重新運算並重繪所有區塊 ---------- */
+function renderAll(season){
+  const {singles, teams} = filterBySeason(season);
+  const {pairs, chefs} = computeStats(singles, teams);
+  const h2h = computeH2H(pairs, CORE);
+  const matrix = computeMatrix(pairs, CORE);
+  currentPairs = pairs;
+
+  renderStats(singles, pairs, teams);
+  renderBoard(chefs);
+  renderMatrix(matrix);
+  renderH2H(h2h);
+  renderRankList(currentSearch);
+  renderTeams(teams);
+
+  document.querySelectorAll('.season-tab').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.season === season);
+  });
+}
+
+document.querySelectorAll('.season-tab').forEach(btn=>{
+  btn.addEventListener('click', ()=> renderAll(btn.dataset.season));
+});
+document.getElementById('searchInput').addEventListener('input', e=> renderRankList(e.target.value));
+
+renderAll('all');
+</script>
+</body>
+</html>
+
